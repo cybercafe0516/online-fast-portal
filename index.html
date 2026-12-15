@@ -1,1377 +1,1186 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ONLINE FAST PORTAL - डिजिटल सेवा व एडमिन पोर्टल</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
-            background-color: #f1f5f9;
-            color: #0f172a;
-        }
-        .chat-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .chat-scroll::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .chat-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        @keyframes fadeInToast {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .toast-anim {
-            animation: fadeInToast 0.22s ease-out forwards;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="ONLINE FAST PORTAL - जाति, निवास, आय, NCL, OBC, EWS, आचरण प्रमाण पत्र, आधार अपडेट, पैन कार्ड, वोटर कार्ड, आयुष्मान कार्ड, ई-श्रम कार्ड, EPFO/PF और अन्य सभी ऑनलाइन सेवाओं का सुरक्षित मोबाइल पोर्टल।" />
+  <meta name="keywords" content="ONLINE FAST PORTAL, जाति प्रमाण पत्र, निवास प्रमाण पत्र, आय प्रमाण पत्र, NCL, OBC, EWS, आचरण प्रमाण पत्र, पैन कार्ड, वोटर कार्ड, आयुष्मान कार्ड, ई-श्रम कार्ड, EPFO, PF, ऑनलाइन सेवा" />
+  <meta property="og:title" content="ONLINE FAST PORTAL" />
+  <meta property="og:description" content="14 प्रमुख ऑनलाइन सेवाओं के लिए तेज़ और सुरक्षित डिजिटल पोर्टल।" />
+  <meta property="og:type" content="website" />
+  <title>ONLINE FAST PORTAL</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GovernmentService",
+    "name": "ONLINE FAST PORTAL",
+    "telephone": "+91-6202308863",
+    "areaServed": "IN",
+    "availableLanguage": ["hi", "en"]
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #0284c7;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .support-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .support-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grid-services {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .service-item {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .service-item:hover, .service-item.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .service-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .fee-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .order-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-Pending { background: #fef3c7; color: #92400e; }
+    .badge-In\ Progress { background: #e0f2fe; color: #075985; }
+    .badge-Completed { background: #dcfce7; color: #166534; }
+    .badge-Rejected { background: #fee2e2; color: #991b1b; }
+    .qr-box {
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .qr-box img {
+      width: 185px;
+      height: 185px;
+      margin: 8px auto;
+      display: block;
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+    }
+    .chat-box {
+      max-height: 360px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .msg.mine {
+      align-self: flex-end;
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .msg-text {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .msg-img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: block;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 40;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+      background: #eff6ff;
+    }
+    .notif-dot {
+      position: absolute;
+      top: 2px;
+      right: 8px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.65rem;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      max-width: 92%;
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+    .otp-banner {
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      color: #713f12;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .file-list {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+    .admin-grid-edit {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-grid-edit input, .admin-grid-edit select {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 120px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand-title">ONLINE FAST PORTAL</div>
+      <div class="brand-sub" id="sessionLabel">लॉगिन करें</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-light btn-sm" id="installBtn" onclick="installApp()">ऐप इंस्टॉल</button>
+      <button class="btn btn-light btn-sm hidden" id="logoutBtn" onclick="logout()">लॉगआउट</button>
+    </div>
+  </header>
 
-    <!-- Toast Notifications -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none"></div>
+  <div class="toast" id="toastBox"></div>
 
-    <!-- ===================================================================== -->
-    <!-- MOBILE NUMBER LOGIN GATE                                              -->
-    <!-- ===================================================================== -->
-    <div id="login-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-900 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-white/20">
-            <div class="bg-indigo-950 text-white px-6 py-5 text-center">
-                <div class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-amber-300 mb-2">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>सुरक्षित मोबाइल लॉगिन</span>
-                </div>
-                <h1 class="text-2xl font-extrabold text-amber-300 tracking-tight">ONLINE FAST PORTAL</h1>
-                <p class="text-xs text-indigo-200 mt-1">आगे बढ़ने के लिए अपना 10 अंकों का मोबाइल नंबर दर्ज करें</p>
-            </div>
+  <main class="container">
+    <div class="support-bar">
+      <div>
+        <strong>सहायता एवं संपर्क:</strong> 6202308863
+      </div>
+      <div class="support-links">
+        <a class="btn btn-primary btn-sm" href="tel:6202308863" style="text-decoration:none;">कॉल करें</a>
+        <a class="btn btn-success btn-sm" href="https://wa.me/916202308863" target="_blank" rel="noopener" style="text-decoration:none;">WhatsApp</a>
+      </div>
+    </div>
 
-            <form onsubmit="handleMobileLogin(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">मोबाइल नंबर <span class="text-rose-500">*</span></label>
-                    <div class="relative">
-                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-extrabold text-slate-500">+91</span>
-                        <input type="tel" id="login-mobile-input" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" class="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-300 text-base font-bold tracking-wider focus:ring-2 focus:ring-indigo-500 outline-none">
-                    </div>
-                </div>
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="card">
+      <div class="card-title">मोबाइल नंबर लॉगिन</div>
+      <label for="loginMobile">अपना 10 अंकों का मोबाइल नंबर डालें</label>
+      <input type="tel" id="loginMobile" maxlength="10" placeholder="उदाहरण: 9876543210" inputmode="numeric" />
 
-                <!-- Shown dynamically only when Admin number 9031513426 is entered -->
-                <div id="login-admin-pin-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-1.5">
-                    <label class="block text-xs font-extrabold text-amber-950">एडमिन सुरक्षा PIN दर्ज करें <span class="text-rose-600">*</span></label>
-                    <input type="password" id="login-admin-pin-input" maxlength="8" placeholder="एडमिन PIN" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-center text-base font-extrabold tracking-widest focus:ring-2 focus:ring-amber-500 outline-none">
-                </div>
+      <div id="adminAuthBox" class="hidden">
+        <div class="otp-banner" id="otpDisplayBanner"></div>
+        <label for="loginOtp">6 अंकों का OTP दर्ज करें</label>
+        <input type="text" id="loginOtp" maxlength="6" placeholder="6 अंकों का OTP" inputmode="numeric" />
 
-                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    <span>लॉगिन करें</span>
-                </button>
+        <label for="loginAdminPass">एडमिन पासवर्ड (PIN)</label>
+        <input type="password" id="loginAdminPass" maxlength="10" placeholder="एडमिन पासवर्ड डालें" />
+      </div>
 
-                <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                    <a href="tel:6202308863" class="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:underline">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>संपर्क: 6202308863</span>
-                    </a>
-                    <a href="https://wa.me/916202308863" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:underline">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <span>WhatsApp सहायता</span>
-                    </a>
-                </div>
-            </form>
+      <button class="btn btn-primary" style="width:100%;" id="loginSubmitBtn" onclick="handleLoginStep()">आगे बढ़ें / लॉगिन करें</button>
+    </section>
+
+    <!-- CUSTOMER / SERVICES SECTION -->
+    <section id="servicesSection" class="hidden">
+      <div class="card">
+        <div class="card-title">सभी 14 सेवाएं चुनें</div>
+        <div class="grid-services" id="servicesGrid"></div>
+      </div>
+
+      <div class="card" id="orderFormCard">
+        <div class="card-title">आवेदन / ऑर्डर फॉर्म</div>
+        <label for="selectedServiceInput">चयनित सेवा</label>
+        <input type="text" id="selectedServiceInput" readonly placeholder="ऊपर से कोई सेवा चुनें" />
+
+        <label for="applicantName">आवेदक का पूरा नाम</label>
+        <input type="text" id="applicantName" placeholder="पूरा नाम लिखें" />
+
+        <label for="applicantNote">आवश्यक विवरण / निर्देश</label>
+        <textarea id="applicantNote" rows="2" placeholder="कार्य से जुड़ी जानकारी लिखें"></textarea>
+
+        <label for="docFiles">दस्तावेज़ अपलोड करें (फोटो / PDF / फाइलें)</label>
+        <input type="file" id="docFiles" multiple onchange="previewSelectedFiles()" />
+        <div class="file-list" id="selectedFilesText">कोई फाइल चुनी नहीं गई है</div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="submitOrder()">ऑर्डर सबमिट करें</button>
+      </div>
+    </section>
+
+    <!-- ORDERS SECTION -->
+    <section id="ordersSection" class="hidden">
+      <div class="card">
+        <div class="card-title">ऑर्डर और भुगतान स्थिति</div>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+
+    <!-- CHAT SECTION -->
+    <section id="chatSection" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>लाइव चैट एवं फाइल शेयर</span>
+          <button class="btn btn-danger btn-sm hidden" id="clearAllChatBtn" onclick="clearAllMessages()">सभी मैसेज हटाएं</button>
         </div>
-    </div>
+        <div class="chat-box" id="chatBox"></div>
 
-    <!-- ===================================================================== -->
-    <!-- MAIN APPLICATION SHELL (HIDDEN UNTIL LOGGED IN)                      -->
-    <!-- ===================================================================== -->
-    <div id="app-shell" class="hidden flex-1 flex flex-col">
+        <label for="chatText">मैसेज लिखें</label>
+        <textarea id="chatText" rows="2" placeholder="अपना मैसेज यहाँ लिखें..."></textarea>
 
-        <!-- TOP HEADER & CONTACT BAR -->
-        <header class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-blue-900 text-white shadow-lg sticky top-0 z-40">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5">
-                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-2">
-                            <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold border border-white/20">
-                                <i class="fa-solid fa-user-check text-emerald-300"></i>
-                                <span>लॉगिन: <strong id="logged-in-phone-display" class="font-mono"></strong></span>
-                            </span>
-                            <a id="header-phone-link" href="tel:6202308863" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 px-3.5 py-1 rounded-full text-xs font-extrabold text-slate-950 shadow-sm transition">
-                                <i class="fa-solid fa-phone-volume"></i>
-                                <span>संपर्क करें: <span id="display-shop-phone">6202308863</span></span>
-                            </a>
-                            <a id="header-wa-link" href="https://wa.me/916202308863" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 px-3.5 py-1 rounded-full text-xs font-extrabold text-slate-950 shadow-sm transition">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>WhatsApp चैट</span>
-                            </a>
-                        </div>
-                        <h1 id="display-shop-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300">ONLINE FAST PORTAL</h1>
-                        <p id="display-shop-tagline" class="text-indigo-100 text-xs sm:text-sm mt-1">सभी सरकारी व ऑनलाइन सेवाएं एक ही जगह • घर बैठे आवेदन करें व लाइव चैट से काम करवाएं।</p>
-                    </div>
+        <label for="chatFile">फाइल या फोटो भेजें</label>
+        <input type="file" id="chatFile" />
 
-                    <div class="flex flex-wrap items-center gap-2 self-start lg:self-center">
-                        <!-- Role Switcher: Admin button ONLY rendered for 9031513426 -->
-                        <div id="role-switcher-container" class="flex items-center gap-1.5 bg-indigo-950/75 p-1.5 rounded-2xl border border-white/15"></div>
+        <button class="btn btn-accent" style="width:100%;" onclick="sendChatMessage()">मैसेज भेजें</button>
+      </div>
+    </section>
 
-                        <button onclick="logoutSession()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            <span>लॉगआउट</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- MAIN CONTENT -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
-
-            <!-- ============================================================= -->
-            <!-- CUSTOMER VIEW                                                 -->
-            <!-- ============================================================= -->
-            <section id="customer-view" class="space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                    <div class="flex items-center gap-2">
-                        <button id="cust-tab-services" onclick="switchCustomerTab('services')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-grid-2"></i>
-                            <span>सभी ऑनलाइन सेवाएं (<span id="services-count-label">14</span>)</span>
-                        </button>
-                        <button id="cust-tab-orders" onclick="switchCustomerTab('orders')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 transition">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-                            <span>मेरे आवेदन / स्टेटस</span>
-                            <span id="cust-orders-count" class="bg-indigo-100 text-indigo-700 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- CUSTOMER TAB 1: 14 SERVICES GRID -->
-                <div id="customer-services-section">
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-solid fa-headset"></i>
-                            </div>
-                            <div>
-                                <h2 class="font-bold text-slate-800 text-base sm:text-lg">संपर्क नंबर: <span id="banner-shop-phone" class="text-indigo-600">6202308863</span></h2>
-                                <p class="text-xs sm:text-sm text-slate-500">1. सेवा चुनें व विवरण/दस्तावेज भेजें ➔ 2. एडमिन शुल्क तय करेंगे ➔ 3. UPI QR से पेमेंट करें।</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                            <a id="banner-call-btn" href="tel:6202308863" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-indigo-200 transition">
-                                <i class="fa-solid fa-phone"></i>
-                                <span>कॉल करें</span>
-                            </a>
-                            <a id="banner-wa-btn" href="https://wa.me/916202308863" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-emerald-200 transition">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                                <span>WhatsApp</span>
-                            </a>
-                            <div class="relative w-full sm:w-64">
-                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                                <input type="text" id="service-search-input" oninput="renderServices()" placeholder="सेवा खोजें (जाति, पैन, आधार)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none transition">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
-                </div>
-
-                <!-- CUSTOMER TAB 2: ORDERS & STATUS -->
-                <div id="customer-orders-section" class="hidden space-y-4">
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h2 class="font-bold text-slate-800 text-lg">आपके आवेदन व काम का स्टेटस</h2>
-                            <p class="text-xs sm:text-sm text-slate-500">यहाँ आप स्टेटस (Pending / In Progress / Completed / Rejected), एडमिन द्वारा तय शुल्क और लाइव चैट देख सकते हैं।</p>
-                        </div>
-                        <button onclick="switchCustomerTab('services')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm self-start sm:self-auto transition">
-                            + नया काम जोड़ें
-                        </button>
-                    </div>
-                    <div id="customer-orders-list" class="space-y-4"></div>
-                </div>
-            </section>
-
-            <!-- ============================================================= -->
-            <!-- ADMIN VIEW (STRICTLY ACCESSIBLE ONLY FOR 9031513426)          -->
-            <!-- ============================================================= -->
-            <section id="admin-view" class="hidden space-y-6">
-                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">ADMIN ONLY • 9031513426</span>
-                            <span class="text-xs text-slate-500">ऑर्डर, शुल्क, स्टेटस और चैट नियंत्रण</span>
-                        </div>
-                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">एडमिन डैशबोर्ड — <span id="admin-header-shop-name">ONLINE FAST PORTAL</span></h2>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="switchAdminTab('orders')" id="admin-tab-btn-orders" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
-                            <i class="fa-solid fa-list-check mr-1"></i> ऑर्डर व शुल्क
-                        </button>
-                        <button onclick="switchAdminTab('settings')" id="admin-tab-btn-settings" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                            <i class="fa-solid fa-gear mr-1"></i> सेटिंग्स व PIN
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ADMIN TAB 1: ORDERS & CUSTOM FEE -->
-                <div id="admin-orders-section" class="space-y-5">
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                            <span class="text-xs font-bold text-slate-500">कुल ऑर्डर</span>
-                            <p id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
-                            <span class="text-xs font-bold text-amber-700">Pending</span>
-                            <p id="kpi-pending" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
-                            <span class="text-xs font-bold text-emerald-700">Completed</span>
-                            <p id="kpi-completed" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
-                            <span class="text-xs font-bold text-rose-700">Rejected</span>
-                            <p id="kpi-rejected" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-                        <span class="text-xs font-bold text-slate-500 px-2">फ़िल्टर:</span>
-                        <button onclick="setAdminFilter('ALL')" id="filter-btn-ALL" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">सभी</button>
-                        <button onclick="setAdminFilter('Pending')" id="filter-btn-Pending" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Pending</button>
-                        <button onclick="setAdminFilter('In Progress')" id="filter-btn-In Progress" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">In Progress</button>
-                        <button onclick="setAdminFilter('Completed')" id="filter-btn-Completed" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Completed</button>
-                        <button onclick="setAdminFilter('Rejected')" id="filter-btn-Rejected" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Rejected</button>
-                    </div>
-
-                    <div id="admin-orders-list" class="space-y-4"></div>
-                </div>
-
-                <!-- ADMIN TAB 2: PORTAL SETTINGS & PIN -->
-                <div id="admin-settings-section" class="hidden">
-                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 max-w-2xl">
-                        <h3 class="font-bold text-slate-900 text-lg mb-4">पोर्टल व पेमेंट सेटिंग्स</h3>
-                        <form onsubmit="saveShopSettings(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">दुकान / पोर्टल का नाम</label>
-                                <input type="text" id="cfg-shop-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">टैगलाइन / विवरण</label>
-                                <input type="text" id="cfg-shop-tagline" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">संपर्क मोबाइल नंबर</label>
-                                    <input type="tel" id="cfg-shop-phone" required pattern="[0-9]{10}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">UPI ID (QR कोड के लिए)</label>
-                                    <input type="text" id="cfg-upi-id" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">एडमिन लॉगिन PIN (4-8 अंक)</label>
-                                <input type="password" id="cfg-admin-pin" required minlength="4" maxlength="8" class="w-full sm:w-48 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none">
-                            </div>
-                            <div class="pt-2">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
-                                    सेटिंग्स सेव करें
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODALS                                                                -->
-    <!-- ===================================================================== -->
-
-    <!-- 1. NEW ORDER & LIVE CHAT SUBMISSION MODAL -->
-    <div id="new-order-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden my-auto border border-slate-200">
-            <div class="bg-indigo-900 text-white px-5 py-4 flex items-center justify-between">
-                <div>
-                    <span class="text-xs text-indigo-200 font-medium">नया आवेदन / चैट अनुरोध</span>
-                    <h3 id="modal-service-title" class="text-lg font-bold">सेवा का नाम</h3>
-                </div>
-                <button onclick="closeNewOrderModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="order-form" onsubmit="submitNewOrder(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto chat-scroll">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">आपका पूरा नाम <span class="text-rose-500">*</span></label>
-                        <input type="text" id="cust-name" required placeholder="अपना नाम लिखें" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल / WhatsApp नंबर <span class="text-rose-500">*</span></label>
-                        <input type="tel" id="cust-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का नंबर" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">काम का विवरण / चैट संदेश (वैकल्पिक)</label>
-                    <textarea id="cust-desc" rows="3" placeholder="अपना काम या अतिरिक्त जानकारी लिखें..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">दस्तावेज / फोटो अपलोड करें (वैकल्पिक)</label>
-                    <input type="file" id="cust-doc-file" accept="image/*,.pdf" onchange="processDocUpload(this)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold hover:file:bg-indigo-100">
-                    <p id="file-preview-name" class="hidden text-xs text-emerald-700 font-semibold mt-1"></p>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950">
-                    <strong>शुल्क व UPI पेमेंट:</strong> इस सेवा का शुल्क <strong>एडमिन द्वारा तय</strong> किया जाएगा। शुल्क तय होते ही आपके आवेदन में सटीक राशि का UPI QR कोड और पेमेंट बटन उपलब्ध हो जाएगा।
-                </div>
-
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeNewOrderModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100">रद्द करें</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow">
-                        <i class="fa-solid fa-paper-plane mr-1"></i> आवेदन व चैट भेजें
-                    </button>
-                </div>
-            </form>
+    <!-- ADMIN SECTION (ONLY FOR 9031513426 AFTER VERIFICATION) -->
+    <section id="adminSection" class="hidden">
+      <div class="card">
+        <div class="card-title">एडमिन सुरक्षा सेटिंग्स (9031513426)</div>
+        <label for="newAdminPin">नया एडमिन पासवर्ड बदलें (वर्तमान डिफ़ॉल्ट: 0516)</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="newAdminPin" maxlength="10" placeholder="नया पासवर्ड (जैसे 0516)" style="margin-bottom:0;" />
+          <button class="btn btn-primary" onclick="updateAdminPin()">सेव करें</button>
         </div>
-    </div>
+      </div>
 
-    <!-- 2. LIVE CHAT MODAL -->
-    <div id="chat-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[88vh] border border-slate-200">
-            <div class="bg-indigo-900 text-white px-5 py-3.5 flex items-center justify-between shrink-0">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span id="chat-order-id" class="text-xs font-mono bg-white/15 px-2 py-0.5 rounded">ORD-0000</span>
-                        <span id="chat-customer-meta" class="text-xs text-indigo-200">ग्राहक</span>
-                    </div>
-                    <h3 id="chat-service-title" class="text-sm sm:text-base font-bold mt-0.5">सेवा चैट</h3>
-                </div>
-                <button onclick="closeChatModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+      <div class="card">
+        <div class="card-title">सभी ग्राहकों के ऑर्डर प्रबंधित करें</div>
+        <div id="adminOrdersList"></div>
+      </div>
+    </section>
+  </main>
 
-            <div id="chat-order-banner" class="bg-indigo-50 border-b border-indigo-100 px-4 py-2 text-xs flex items-center justify-between gap-2 shrink-0"></div>
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button class="nav-btn active" id="nav-services" onclick="switchTab('services')">
+      <span>सेवाएं</span>
+    </button>
+    <button class="nav-btn" id="nav-orders" onclick="switchTab('orders')">
+      <span>ऑर्डर</span>
+    </button>
+    <button class="nav-btn" id="nav-chat" onclick="switchTab('chat')">
+      <span class="notif-dot" id="chatBadge">0</span>
+      <span>लाइव चैट</span>
+    </button>
+    <button class="nav-btn hidden" id="nav-admin" onclick="switchTab('admin')">
+      <span>एडमिन</span>
+    </button>
+  </nav>
 
-            <div id="chat-messages-box" class="flex-1 p-4 space-y-3 overflow-y-auto chat-scroll bg-slate-50"></div>
+  <script>
+    const ADMIN_MOBILE = "9031513426";
+    const SUPPORT_MOBILE = "6202308863";
+    const UPI_ID = "9263337542@ybl";
 
-            <form onsubmit="sendChatMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
-                <label class="cursor-pointer w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition" title="फोटो भेजें">
-                    <i class="fa-solid fa-image"></i>
-                    <input type="file" id="chat-image-input" accept="image/*" class="hidden" onchange="sendChatImage(this)">
-                </label>
-                <input type="text" id="chat-message-input" placeholder="मैसेज लिखें..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition shrink-0">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-            </form>
-        </div>
-    </div>
+    const SERVICES_14 = [
+      "जाति प्रमाण पत्र",
+      "निवास प्रमाण पत्र",
+      "आय प्रमाण पत्र",
+      "NCL प्रमाण पत्र",
+      "OBC प्रमाण पत्र",
+      "EWS प्रमाण पत्र",
+      "आचरण प्रमाण पत्र",
+      "आधार अपडेट",
+      "पैन कार्ड",
+      "वोटर कार्ड",
+      "आयुष्मान कार्ड",
+      "ई-श्रम कार्ड",
+      "EPFO / PF सेवा",
+      "अन्य ऑनलाइन कार्य"
+    ];
 
-    <!-- 3. REJECT ORDER MODAL (ADMIN ONLY) -->
-    <div id="reject-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
-            <div class="bg-rose-700 text-white px-5 py-4 flex items-center justify-between">
-                <h3 class="font-bold text-base">ऑर्डर Reject करें</h3>
-                <button onclick="closeRejectModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form onsubmit="confirmRejectOrder(event)" class="p-5 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Reject करने का कारण लिखें <span class="text-rose-500">*</span></label>
-                    <textarea id="reject-reason-input" rows="3" required placeholder="जैसे: दस्तावेज स्पष्ट नहीं हैं या विवरण अधूरा है..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-rose-500 outline-none"></textarea>
-                </div>
-                <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeRejectModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">रद्द करें</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow">ऑर्डर Reject करें</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    const STORAGE_KEYS = {
+      ORDERS: "ofp_orders_v2",
+      CHATS: "ofp_chats_v2",
+      PIN: "ofp_admin_pin_v2",
+      SESSION: "ofp_session_v2"
+    };
 
-    <!-- 4. ORDER UPI QR PAYMENT MODAL -->
-    <div id="order-pay-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden my-auto border border-slate-200">
-            <div class="bg-emerald-700 text-white px-5 py-4 flex items-center justify-between">
-                <div>
-                    <span class="text-xs text-emerald-200 font-medium" id="pay-modal-order-id">ORD-0000</span>
-                    <h3 class="text-lg font-bold">UPI QR पेमेंट करें</h3>
-                </div>
-                <button onclick="closeOrderPayModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form onsubmit="submitOrderPaymentProof(event)" class="p-5 space-y-4">
-                <div class="text-center bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
-                    <p class="text-xs text-emerald-800 font-semibold" id="pay-modal-service-name">सेवा का नाम</p>
-                    <p class="text-2xl font-extrabold text-emerald-900 mt-1">देय शुल्क: ₹<span id="pay-modal-amount">0</span></p>
-                    <div class="w-44 h-44 mx-auto my-3 bg-white p-2 rounded-2xl border-2 border-emerald-500 shadow-sm">
-                        <img id="pay-modal-qr" src="" alt="UPI QR" class="w-full h-full object-contain">
-                    </div>
-                    <div class="flex flex-wrap items-center justify-center gap-2">
-                        <code id="pay-modal-upi" class="px-2.5 py-1 bg-white rounded-lg text-xs font-bold text-slate-800 border border-emerald-200">9263337542@ybl</code>
-                        <button type="button" onclick="copyUpiId()" class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-bold rounded-lg">कॉपी करें</button>
-                        <a id="pay-modal-deeplink" href="#" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg inline-flex items-center gap-1">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> UPI ऐप से पेमेंट करें
-                        </a>
-                    </div>
-                </div>
+    let currentOtp = "";
+    let otpVerifiedForAdmin = false;
+    let selectedService = SERVICES_14[0];
+    let deferredPrompt = null;
+    let unreadChatCount = 0;
+    let activeTab = "services";
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">UTR / ट्रांजेक्शन नंबर दर्ज करें <span class="text-rose-500">*</span></label>
-                    <input type="text" id="pay-modal-utr" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="UTR नंबर दर्ज करें">
-                </div>
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">पेमेंट स्क्रीनशॉट अपलोड करें (वैकल्पिक)</label>
-                    <input type="file" id="pay-modal-ss" accept="image/*" onchange="processOrderPayScreenshot(this)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-semibold">
-                </div>
+    function saveData(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
 
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeOrderPayModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">रद्द करें</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow">पेमेंट विवरण भेजें</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.PIN) || "0516";
+    }
 
-    <!-- 5. IMAGE PREVIEW MODAL -->
-    <div id="image-preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
-            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
-                <span id="preview-modal-title" class="text-sm font-bold">छवि पूर्वावलोकन</span>
-                <button onclick="closeImagePreview()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-4 bg-slate-100 flex items-center justify-center max-h-[75vh] overflow-auto">
-                <img id="preview-modal-img" src="" alt="Preview" class="max-w-full max-h-[65vh] object-contain rounded-lg">
-            </div>
-        </div>
-    </div>
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.style.display = "none";
+      }, 2800);
+    }
 
-    <!-- ===================================================================== -->
-    <!-- APPLICATION LOGIC                                                     -->
-    <!-- ===================================================================== -->
-    <script>
-        const ADMIN_MOBILE = '9031513426';
+    // PWA Manifest setup
+    (function setupPWA() {
+      const manifest = {
+        name: "ONLINE FAST PORTAL",
+        short_name: "FastPortal",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#1e3a8a",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Ctext x='50' y='62' font-size='44' font-weight='bold' text-anchor='middle' fill='white'%3EFP%3C/text%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
 
-        const STORAGE_KEYS = {
-            SETTINGS: 'ofp_clean_settings_v1',
-            SERVICES: 'ofp_clean_services_v1',
-            ORDERS: 'ofp_clean_orders_v1',
-            SESSION: 'ofp_clean_session_v1'
-        };
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
 
-        // सभी 14 सेवाएं (शुल्क हमेशा एडमिन द्वारा तय)
-        const DEFAULT_SERVICES = [
-            { id: 'srv-1', title: 'जाती प्रमाण पत्र', desc: 'जरूरी दस्तावेज: आधार कार्ड, पासपोर्ट फोटो, स्व-घोषणा पत्र एवं माता-पिता का विवरण।', icon: 'fa-file-lines', color: 'bg-orange-50 text-orange-600', badge: 'प्रमाण पत्र' },
-            { id: 'srv-2', title: 'निवाश/आवासीय प्रमाण पत्र', desc: 'जरूरी दस्तावेज: आधार कार्ड, पासपोर्ट फोटो एवं मोबाइल नंबर।', icon: 'fa-house-user', color: 'bg-blue-50 text-blue-600', badge: 'प्रमाण पत्र' },
-            { id: 'srv-3', title: 'आय प्रमाण पत्र', desc: 'जरूरी दस्तावेज: आधार कार्ड, पासपोर्ट फोटो, वार्षिक आय विवरण एवं मोबाइल नंबर।', icon: 'fa-indian-rupee-sign', color: 'bg-emerald-50 text-emerald-600', badge: 'प्रमाण पत्र' },
-            { id: 'srv-4', title: 'NCL', desc: 'जरूरी दस्तावेज: जाति, निवास, आय प्रमाण पत्र, आधार कार्ड एवं फोटो।', icon: 'fa-layer-group', color: 'bg-indigo-50 text-indigo-600', badge: 'NCL' },
-            { id: 'srv-5', title: 'OBC', desc: 'जरूरी दस्तावेज: जाति, आवासीय, आय प्रमाण पत्र, आधार कार्ड एवं फोटो।', icon: 'fa-users-rectangle', color: 'bg-purple-50 text-purple-600', badge: 'OBC' },
-            { id: 'srv-6', title: 'EWS', desc: 'जरूरी दस्तावेज: आधार कार्ड, आय प्रमाण पत्र, आवासीय प्रमाण पत्र एवं फोटो।', icon: 'fa-award', color: 'bg-amber-50 text-amber-600', badge: 'EWS' },
-            { id: 'srv-7', title: 'आचरण प्रमाण पत्र', desc: 'जरूरी दस्तावेज: आधार कार्ड, आवासीय प्रमाण पत्र, फोटो एवं पता विवरण।', icon: 'fa-user-shield', color: 'bg-teal-50 text-teal-600', badge: 'पुलिस प्रमाण पत्र' },
-            { id: 'srv-8', title: 'आधार मे पता या पति बदलना', desc: 'जरूरी दस्तावेज: वैध पता प्रमाण / विवाह प्रमाण पत्र एवं आधार OTP।', icon: 'fa-address-card', color: 'bg-sky-50 text-sky-600', badge: 'Aadhaar' },
-            { id: 'srv-9', title: 'पेन कार्ड', desc: 'जरूरी दस्तावेज: आधार कार्ड, पासपोर्ट फोटो, हस्ताक्षर एवं मोबाइल नंबर।', icon: 'fa-id-card', color: 'bg-blue-50 text-blue-700', badge: 'PAN Card' },
-            { id: 'srv-10', title: 'वोटर कार्ड', desc: 'जरूरी दस्तावेज: आधार कार्ड, पासपोर्ट फोटो, जन्मतिथि प्रमाण एवं EPIC विवरण।', icon: 'fa-check-to-slot', color: 'bg-indigo-50 text-indigo-700', badge: 'Voter ID' },
-            { id: 'srv-11', title: 'आयुष्मान कार्ड', desc: 'जरूरी दस्तावेज: राशन कार्ड, आधार कार्ड एवं लिंक मोबाइल नंबर।', icon: 'fa-heart-pulse', color: 'bg-rose-50 text-rose-600', badge: 'Ayushman' },
-            { id: 'srv-12', title: 'ई श्रम कार्ड', desc: 'जरूरी दस्तावेज: आधार कार्ड, बैंक पासबुक एवं मोबाइल नंबर।', icon: 'fa-helmet-safety', color: 'bg-amber-50 text-amber-700', badge: 'e-Shram' },
-            { id: 'srv-13', title: 'E PFO / PF', desc: 'जरूरी दस्तावेज: UAN नंबर, पासवर्ड, आधार OTP, पैन एवं बैंक विवरण।', icon: 'fa-building-columns', color: 'bg-emerald-50 text-emerald-700', badge: 'EPFO / PF' },
-            { id: 'srv-14', title: 'अन्य अनलाइन काम', desc: 'ऑनलाइन फॉर्म, डॉक्यूमेंट सुधार, प्रिंट/पीडीएफ व अन्य सभी ऑनलाइन कार्य।', icon: 'fa-laptop-code', color: 'bg-slate-100 text-slate-700', badge: 'ऑनलाइन सेवा' }
-        ];
-
-        const state = {
-            loggedInMobile: '',
-            isAdminVerified: false,
-            role: 'customer',
-            customerTab: 'services',
-            adminTab: 'orders',
-            adminFilter: 'ALL',
-            settings: {
-                shopName: 'ONLINE FAST PORTAL',
-                tagline: 'सभी सरकारी व ऑनलाइन सेवाएं एक ही जगह • घर बैठे आवेदन करें व लाइव चैट से काम करवाएं।',
-                phone: '6202308863',
-                upiId: '9263337542@ybl',
-                adminPin: '1234'
-            },
-            services: [...DEFAULT_SERVICES],
-            orders: [],
-            selectedService: null,
-            activeChatOrderId: null,
-            payingOrderId: null,
-            rejectingOrderId: null,
-            tempDocData: null,
-            tempOrderPaySS: null,
-            channel: null
-        };
-
-        // Toast Helper
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const styles = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-slate-900 text-white'
-            };
-            toast.className = `toast-anim px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 pointer-events-auto ${styles[type] || styles.info}`;
-            toast.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${msg}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
-        }
-
-        // Check if current logged-in user is genuinely the verified Admin (9031513426)
-        function canAccessAdmin() {
-            return state.loggedInMobile === ADMIN_MOBILE && state.isAdminVerified === true;
-        }
-
-        // Load & Save State
-        function loadFromStorage() {
-            try {
-                const s = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-                if (s) state.settings = { ...state.settings, ...JSON.parse(s) };
-
-                const srv = localStorage.getItem(STORAGE_KEYS.SERVICES);
-                if (srv) {
-                    const parsedSrv = JSON.parse(srv);
-                    if (Array.isArray(parsedSrv) && parsedSrv.length > 0) state.services = parsedSrv;
-                }
-
-                const ord = localStorage.getItem(STORAGE_KEYS.ORDERS);
-                if (ord) {
-                    const parsedOrd = JSON.parse(ord);
-                    if (Array.isArray(parsedOrd)) state.orders = parsedOrd;
-                }
-
-                const sess = sessionStorage.getItem(STORAGE_KEYS.SESSION);
-                if (sess) {
-                    const parsedSess = JSON.parse(sess);
-                    if (parsedSess.mobile && /^[0-9]{10}$/.test(parsedSess.mobile)) {
-                        state.loggedInMobile = parsedSess.mobile;
-                        state.isAdminVerified = parsedSess.mobile === ADMIN_MOBILE && parsedSess.isAdminVerified === true;
-                        state.role = (state.isAdminVerified && parsedSess.role === 'admin') ? 'admin' : 'customer';
-                    }
-                }
-            } catch (e) {
-                console.error('Load error:', e);
-            }
-        }
-
-        function saveSession() {
-            try {
-                if (!state.loggedInMobile) {
-                    sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-                } else {
-                    sessionStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
-                        mobile: state.loggedInMobile,
-                        isAdminVerified: canAccessAdmin(),
-                        role: canAccessAdmin() ? state.role : 'customer'
-                    }));
-                }
-            } catch (e) {
-                console.error('Session save error:', e);
-            }
-        }
-
-        function persistAndSync() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
-                localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(state.services));
-                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
-                saveSession();
-                if (state.channel) {
-                    state.channel.postMessage({ type: 'SYNC_ALL' });
-                }
-            } catch (e) {
-                console.error('Save error:', e);
-                showToast('स्टोरेज भर गया है, छोटी फ़ाइल अपलोड करें।', 'error');
-            }
-            renderAll();
-        }
-
-        // Login Screen PIN field toggle when typing 9031513426
-        document.getElementById('login-mobile-input').addEventListener('input', (e) => {
-            const val = e.target.value.replace(/\D/g, '').slice(0, 10);
-            e.target.value = val;
-            const pinBox = document.getElementById('login-admin-pin-box');
-            const pinInput = document.getElementById('login-admin-pin-input');
-            if (val === ADMIN_MOBILE) {
-                pinBox.classList.remove('hidden');
-                pinInput.required = true;
-            } else {
-                pinBox.classList.add('hidden');
-                pinInput.required = false;
-                pinInput.value = '';
-            }
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(() => {
+          deferredPrompt = null;
         });
+      } else {
+        showToast("ब्राउज़र मेनू (⋮) से 'Add to Home screen' चुनें");
+      }
+    }
 
-        window.handleMobileLogin = (e) => {
-            e.preventDefault();
-            const mobile = document.getElementById('login-mobile-input').value.trim();
-            if (!/^[0-9]{10}$/.test(mobile)) {
-                showToast('कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।', 'error');
-                return;
-            }
+    function generateOtp() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
 
-            if (mobile === ADMIN_MOBILE) {
-                const pin = document.getElementById('login-admin-pin-input').value.trim();
-                if (pin !== String(state.settings.adminPin)) {
-                    showToast('गलत एडमिन PIN! कृपया सही PIN दर्ज करें।', 'error');
-                    return;
-                }
-                state.loggedInMobile = mobile;
-                state.isAdminVerified = true;
-                state.role = 'admin';
-                saveSession();
-                showToast('एडमिन के रूप में लॉगिन सफल (9031513426)।', 'success');
-                renderAll();
-            } else {
-                // Any other mobile number is strictly a Customer
-                state.loggedInMobile = mobile;
-                state.isAdminVerified = false;
-                state.role = 'customer';
-                saveSession();
-                showToast(`ग्राहक के रूप में लॉगिन सफल (${mobile})।`, 'success');
-                renderAll();
-            }
+    function handleLoginStep() {
+      const mobile = document.getElementById("loginMobile").value.trim().replace(/\D/g, "");
+      if (mobile.length !== 10) {
+        showToast("कृपया सही 10 अंकों का मोबाइल नंबर डालें");
+        return;
+      }
+
+      if (mobile === ADMIN_MOBILE) {
+        const authBox = document.getElementById("adminAuthBox");
+        if (authBox.classList.contains("hidden")) {
+          currentOtp = generateOtp();
+          otpVerifiedForAdmin = false;
+          authBox.classList.remove("hidden");
+          document.getElementById("otpDisplayBanner").textContent =
+            "एडमिन OTP (9031513426): " + currentOtp + " — लॉगिन के लिए यह OTP और पासवर्ड भरें";
+          document.getElementById("loginSubmitBtn").textContent = "OTP और पासवर्ड से लॉगिन करें";
+          showToast("6 अंकों का OTP जनरेट हो गया है");
+          return;
+        }
+
+        const enteredOtp = document.getElementById("loginOtp").value.trim();
+        const enteredPin = document.getElementById("loginAdminPass").value.trim();
+
+        if (enteredOtp !== currentOtp) {
+          showToast("गलत OTP दर्ज किया गया है");
+          return;
+        }
+        if (enteredPin !== getAdminPin()) {
+          showToast("गलत एडमिन पासवर्ड दर्ज किया गया है");
+          return;
+        }
+
+        otpVerifiedForAdmin = true;
+        const session = { mobile: ADMIN_MOBILE, role: "admin" };
+        saveData(STORAGE_KEYS.SESSION, session);
+        enterPortal(session);
+      } else {
+        const session = { mobile, role: "customer" };
+        saveData(STORAGE_KEYS.SESSION, session);
+        enterPortal(session);
+      }
+    }
+
+    function enterPortal(session) {
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+
+      const isAdmin = session.mobile === ADMIN_MOBILE && session.role === "admin";
+      document.getElementById("sessionLabel").textContent = isAdmin
+        ? "एडमिन मोड: " + session.mobile
+        : "ग्राहक नंबर: " + session.mobile;
+
+      const adminNav = document.getElementById("nav-admin");
+      const clearAllBtn = document.getElementById("clearAllChatBtn");
+      if (isAdmin) {
+        adminNav.classList.remove("hidden");
+        clearAllBtn.classList.remove("hidden");
+        document.getElementById("newAdminPin").value = getAdminPin();
+      } else {
+        adminNav.classList.add("hidden");
+        clearAllBtn.classList.add("hidden");
+      }
+
+      renderServices();
+      renderOrders();
+      renderChat();
+      switchTab(isAdmin ? "admin" : "services");
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      otpVerifiedForAdmin = false;
+      currentOtp = "";
+      document.getElementById("loginMobile").value = "";
+      document.getElementById("loginOtp").value = "";
+      document.getElementById("loginAdminPass").value = "";
+      document.getElementById("adminAuthBox").classList.add("hidden");
+      document.getElementById("loginSubmitBtn").textContent = "आगे बढ़ें / लॉगिन करें";
+
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("servicesSection").classList.add("hidden");
+      document.getElementById("ordersSection").classList.add("hidden");
+      document.getElementById("chatSection").classList.add("hidden");
+      document.getElementById("adminSection").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("sessionLabel").textContent = "लॉगिन करें";
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session) return;
+
+      const isAdmin = session.mobile === ADMIN_MOBILE && session.role === "admin";
+      if (tab === "admin" && !isAdmin) {
+        tab = "services";
+      }
+
+      ["services", "orders", "chat", "admin"].forEach((t) => {
+        const sec = document.getElementById(t + "Section");
+        const nav = document.getElementById("nav-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tab);
+        if (nav) nav.classList.toggle("active", t === tab);
+      });
+
+      if (tab === "chat") {
+        unreadChatCount = 0;
+        updateChatBadge();
+        renderChat();
+      } else if (tab === "orders") {
+        renderOrders();
+      } else if (tab === "admin" && isAdmin) {
+        renderAdminOrders();
+      }
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = "";
+      SERVICES_14.forEach((srv) => {
+        const div = document.createElement("div");
+        div.className = "service-item" + (srv === selectedService ? " selected" : "");
+        div.onclick = () => {
+          selectedService = srv;
+          document.getElementById("selectedServiceInput").value = srv;
+          renderServices();
         };
+        div.innerHTML = `
+          <div class="service-name">${escapeHtml(srv)}</div>
+          <div class="fee-tag">शुल्क: एडमिन द्वारा तय</div>
+        `;
+        grid.appendChild(div);
+      });
+      document.getElementById("selectedServiceInput").value = selectedService;
+    }
 
-        window.logoutSession = () => {
-            state.loggedInMobile = '';
-            state.isAdminVerified = false;
-            state.role = 'customer';
-            state.activeChatOrderId = null;
-            saveSession();
-            document.getElementById('login-mobile-input').value = '';
-            document.getElementById('login-admin-pin-input').value = '';
-            document.getElementById('login-admin-pin-box').classList.add('hidden');
-            renderAll();
-        };
+    function previewSelectedFiles() {
+      const files = document.getElementById("docFiles").files;
+      const label = document.getElementById("selectedFilesText");
+      if (!files || files.length === 0) {
+        label.textContent = "कोई फाइल चुनी नहीं गई है";
+        return;
+      }
+      label.textContent = Array.from(files).map((f) => f.name).join(", ");
+    }
 
-        // Guarded Role Switcher (Strict enforcement)
-        window.switchRole = (targetRole) => {
-            if (targetRole === 'admin') {
-                if (!canAccessAdmin()) {
-                    state.role = 'customer';
-                    showToast('एडमिन पैनल केवल 9031513426 के लिए उपलब्ध है।', 'error');
-                    renderAll();
-                    return;
-                }
-                state.role = 'admin';
-            } else {
-                state.role = 'customer';
-            }
-            saveSession();
-            renderAll();
-        };
+    function readFilesAsData(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(
+        files.map(
+          (file) =>
+            new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () =>
+                resolve({
+                  name: file.name,
+                  type: file.type,
+                  dataUrl: reader.result
+                });
+              reader.onerror = () => resolve({ name: file.name, type: file.type, dataUrl: "" });
+              reader.readAsDataURL(file);
+            })
+        )
+      );
+    }
 
-        window.switchCustomerTab = (tab) => {
-            state.customerTab = tab;
-            renderAll();
-        };
+    async function submitOrder() {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session) return;
 
-        window.switchAdminTab = (tab) => {
-            if (!canAccessAdmin()) return;
-            state.adminTab = tab;
-            renderAll();
-        };
+      const service = document.getElementById("selectedServiceInput").value.trim();
+      const name = document.getElementById("applicantName").value.trim();
+      const note = document.getElementById("applicantNote").value.trim();
+      const filesInput = document.getElementById("docFiles");
 
-        window.setAdminFilter = (f) => {
-            if (!canAccessAdmin()) return;
-            state.adminFilter = f;
-            renderAll();
-        };
+      if (!service) {
+        showToast("कृपया कोई सेवा चुनें");
+        return;
+      }
+      if (!name) {
+        showToast("कृपया आवेदक का नाम लिखें");
+        return;
+      }
 
-        // Render 14 Services on Customer Dashboard
-        window.renderServices = () => {
-            const q = (document.getElementById('service-search-input')?.value || '').trim().toLowerCase();
-            const filtered = state.services.filter(s =>
-                s.title.toLowerCase().includes(q) ||
-                s.desc.toLowerCase().includes(q) ||
-                (s.badge && s.badge.toLowerCase().includes(q))
-            );
+      const attachments = await readFilesAsData(filesInput.files);
+      const orders = loadData(STORAGE_KEYS.ORDERS, []);
+      const newOrder = {
+        id: "ORD-" + Date.now().toString().slice(-6),
+        customerMobile: session.mobile,
+        service,
+        applicantName: name,
+        note,
+        attachments,
+        fee: null,
+        status: "Pending",
+        rejectReason: "",
+        createdAt: new Date().toLocaleString("hi-IN")
+      };
 
-            document.getElementById('services-count-label').textContent = state.services.length;
-            const grid = document.getElementById('services-grid');
+      orders.unshift(newOrder);
+      saveData(STORAGE_KEYS.ORDERS, orders);
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">कोई सेवा नहीं मिली।</div>`;
-                return;
-            }
+      document.getElementById("applicantName").value = "";
+      document.getElementById("applicantNote").value = "";
+      filesInput.value = "";
+      previewSelectedFiles();
 
-            grid.innerHTML = filtered.map(srv => `
-                <div class="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200 flex flex-col justify-between transition">
-                    <div>
-                        <div class="flex items-start justify-between gap-3 mb-3">
-                            <div class="w-12 h-12 rounded-2xl ${srv.color || 'bg-indigo-50 text-indigo-600'} flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-solid ${srv.icon || 'fa-file-lines'}"></i>
-                            </div>
-                            ${srv.badge ? `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${srv.badge}</span>` : ''}
-                        </div>
-                        <h3 class="font-extrabold text-slate-900 text-base sm:text-lg mb-1.5">${srv.title}</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${srv.desc}</p>
-                    </div>
+      showToast("ऑर्डर सफलतापूर्वक दर्ज हो गया है");
+      renderOrders();
+      renderAdminOrders();
+      switchTab("orders");
+    }
 
-                    <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] text-slate-400 block">शुल्क</span>
-                            <span class="text-xs sm:text-sm font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 inline-block mt-0.5">शुल्क: एडमिन द्वारा तय</span>
-                        </div>
-                        <button onclick="openNewOrderModal('${srv.id}')" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-2">
-                            <i class="fa-solid fa-comments"></i>
-                            <span>ऑर्डर / चैट करें</span>
-                        </button>
-                    </div>
+    function renderOrders() {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      const container = document.getElementById("ordersList");
+      if (!session || !container) return;
+
+      const orders = loadData(STORAGE_KEYS.ORDERS, []);
+      const isAdmin = session.mobile === ADMIN_MOBILE && session.role === "admin";
+      const visibleOrders = isAdmin
+        ? orders
+        : orders.filter((o) => o.customerMobile === session.mobile);
+
+      if (visibleOrders.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">अभी कोई ऑर्डर उपलब्ध नहीं है।</p>`;
+        return;
+      }
+
+      container.innerHTML = visibleOrders
+        .map((o) => {
+          const feeText =
+            o.fee !== null && o.fee !== undefined && o.fee !== ""
+              ? `₹${Number(o.fee)}`
+              : "शुल्क: एडमिन द्वारा तय";
+          const upiLink =
+            o.fee && Number(o.fee) > 0
+              ? `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("ONLINE FAST PORTAL")}&am=${encodeURIComponent(Number(o.fee))}&cu=INR&tn=${encodeURIComponent(o.id)}`
+              : "";
+          const qrUrl = upiLink
+            ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`
+            : "";
+
+          const filesHtml =
+            o.attachments && o.attachments.length > 0
+              ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">फ़ाइलें: ${o.attachments
+                  .map((f) => escapeHtml(f.name))
+                  .join(", ")}</div>`
+              : "";
+
+          const rejectHtml =
+            o.status === "Rejected" && o.rejectReason
+              ? `<div style="color:var(--danger);font-size:0.84rem;font-weight:600;margin-top:6px;">अस्वीकार करने का कारण: ${escapeHtml(o.rejectReason)}</div>`
+              : "";
+
+          const paymentHtml =
+            o.fee && Number(o.fee) > 0 && o.status !== "Rejected"
+              ? `
+              <div class="qr-box">
+                <div style="font-weight:700;font-size:0.9rem;">भुगतान राशि: ₹${Number(o.fee)}</div>
+                <div style="font-size:0.78rem;color:var(--muted);">UPI ID: ${UPI_ID}</div>
+                <img src="${qrUrl}" alt="UPI QR Code" />
+                <a class="btn btn-success btn-sm" href="${upiLink}" style="text-decoration:none;">UPI ऐप से भुगतान करें</a>
+              </div>
+            `
+              : "";
+
+          return `
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <strong>${escapeHtml(o.service)}</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">ID: ${escapeHtml(o.id)} • ग्राहक: ${escapeHtml(o.customerMobile)} • ${escapeHtml(o.createdAt)}</div>
                 </div>
-            `).join('');
-        };
+                <span class="badge badge-${escapeHtml(o.status)}">${escapeHtml(o.status)}</span>
+              </div>
+              <div style="font-size:0.88rem;"><strong>आवेदक:</strong> ${escapeHtml(o.applicantName)}</div>
+              ${o.note ? `<div style="font-size:0.85rem;color:#334155;margin-top:4px;"><strong>विवरण:</strong> ${escapeHtml(o.note)}</div>` : ""}
+              <div style="font-size:0.9rem;font-weight:700;color:var(--primary);margin-top:6px;">${feeText}</div>
+              ${filesHtml}
+              ${rejectHtml}
+              ${paymentHtml}
+            </div>
+          `;
+        })
+        .join("");
+    }
 
-        // Image / File Compression Helper
-        function compressFileToData(file) {
-            return new Promise((resolve) => {
-                if (!file.type.startsWith('image/')) {
-                    resolve({ name: file.name, isImage: false, dataUrl: '' });
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        const maxW = 800;
-                        const scale = img.width > maxW ? maxW / img.width : 1;
-                        canvas.width = img.width * scale;
-                        canvas.height = img.height * scale;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        resolve({
-                            name: file.name,
-                            isImage: true,
-                            dataUrl: canvas.toDataURL('image/jpeg', 0.72)
-                        });
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-        }
+    function renderAdminOrders() {
+      const container = document.getElementById("adminOrdersList");
+      if (!container) return;
+      const orders = loadData(STORAGE_KEYS.ORDERS, []);
+      if (orders.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">अभी कोई ऑर्डर नहीं आया है।</p>`;
+        return;
+      }
 
-        window.processDocUpload = async (input) => {
-            if (!input.files || !input.files[0]) return;
-            state.tempDocData = await compressFileToData(input.files[0]);
-            const el = document.getElementById('file-preview-name');
-            el.textContent = `फ़ाइल जुड़ी: ${state.tempDocData.name}`;
-            el.classList.remove('hidden');
-        };
-
-        window.copyUpiId = () => {
-            const upi = state.settings.upiId;
-            const temp = document.createElement('input');
-            temp.value = upi;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast(`UPI ID कॉपी हो गई: ${upi}`, 'success');
-        };
-
-        // New Order Modal & Submission
-        window.openNewOrderModal = (serviceId) => {
-            const srv = state.services.find(s => s.id === serviceId);
-            if (!srv) return;
-            state.selectedService = srv;
-            state.tempDocData = null;
-
-            document.getElementById('modal-service-title').textContent = srv.title;
-            document.getElementById('order-form').reset();
-            document.getElementById('cust-phone').value = state.loggedInMobile || '';
-            document.getElementById('file-preview-name').classList.add('hidden');
-            document.getElementById('new-order-modal').classList.remove('hidden');
-        };
-
-        window.closeNewOrderModal = () => {
-            document.getElementById('new-order-modal').classList.add('hidden');
-        };
-
-        window.submitNewOrder = (e) => {
-            e.preventDefault();
-            if (!state.selectedService) return;
-
-            const name = document.getElementById('cust-name').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            const desc = document.getElementById('cust-desc').value.trim() || 'कृपया इस सेवा का काम करें व शुल्क तय करें।';
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-            const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
-
-            const newOrder = {
-                id: orderId,
-                ownerMobile: state.loggedInMobile,
-                customerName: name,
-                phone: phone,
-                serviceTitle: state.selectedService.title,
-                price: 0,
-                description: desc,
-                attachedFile: state.tempDocData ? state.tempDocData.name : '',
-                attachedImage: state.tempDocData && state.tempDocData.isImage ? state.tempDocData.dataUrl : '',
-                paymentImage: '',
-                utrNumber: '',
-                status: 'Pending',
-                rejectReason: '',
-                createdAt: `आज, ${timeStr}`,
-                messages: [
-                    {
-                        sender: 'customer',
-                        text: `नमस्ते, मुझे "${state.selectedService.title}" का काम करवाना है।\nविवरण: ${desc}`,
-                        time: timeStr,
-                        file: state.tempDocData ? state.tempDocData.name : null,
-                        image: state.tempDocData && state.tempDocData.isImage ? state.tempDocData.dataUrl : null
-                    }
-                ]
-            };
-
-            state.orders.unshift(newOrder);
-            closeNewOrderModal();
-            state.customerTab = 'orders';
-            persistAndSync();
-            showToast(`आवेदन (${orderId}) भेज दिया गया!`, 'success');
-        };
-
-        // Status Badge Helper
-        function getStatusBadge(status) {
-            const map = {
-                'Pending': 'bg-amber-100 text-amber-800 border-amber-300',
-                'In Progress': 'bg-blue-100 text-blue-800 border-blue-300',
-                'Completed': 'bg-emerald-100 text-emerald-800 border-emerald-300',
-                'Rejected': 'bg-rose-100 text-rose-800 border-rose-300'
-            };
-            const cls = map[status] || 'bg-slate-100 text-slate-800 border-slate-300';
-            return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${cls}">${status}</span>`;
-        }
-
-        // Render Customer Orders (filtered to current customer's login mobile)
-        function renderCustomerOrders() {
-            const myOrders = state.orders.filter(o => o.ownerMobile === state.loggedInMobile || o.phone === state.loggedInMobile);
-            const container = document.getElementById('customer-orders-list');
-            document.getElementById('cust-orders-count').textContent = myOrders.length;
-
-            if (myOrders.length === 0) {
-                container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">आपके नंबर (${state.loggedInMobile}) से अभी तक कोई आवेदन नहीं किया गया है।</div>`;
-                return;
-            }
-
-            container.innerHTML = myOrders.map(ord => `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                        <div>
-                            <span class="text-xs font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${ord.id}</span>
-                            <span class="text-xs text-slate-400 ml-2">${ord.createdAt}</span>
-                            <h3 class="font-extrabold text-slate-900 text-base mt-1">${ord.serviceTitle}</h3>
-                        </div>
-                        ${getStatusBadge(ord.status)}
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-slate-600">${ord.description}</p>
-
-                    ${ord.status === 'Rejected' && ord.rejectReason
-                        ? `<div class="bg-rose-50 border border-rose-200 text-rose-800 text-xs p-3 rounded-xl"><strong>Reject कारण:</strong> ${ord.rejectReason}</div>`
-                        : ''
-                    }
-
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            ${Number(ord.price) > 0
-                                ? `<span class="bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg font-extrabold border border-emerald-300">तय शुल्क: ₹${ord.price}</span>`
-                                : `<span class="bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg font-bold border border-amber-200">शुल्क: एडमिन द्वारा तय होना बाकी</span>`
-                            }
-
-                            ${ord.utrNumber
-                                ? `<span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200 font-mono font-bold">UTR: ${ord.utrNumber}</span>`
-                                : (Number(ord.price) > 0
-                                    ? `<button onclick="openOrderPayModal('${ord.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold shadow-sm transition"><i class="fa-solid fa-qrcode mr-1"></i>₹${ord.price} UPI ऐप से पेमेंट करें / QR</button>`
-                                    : '')
-                            }
-
-                            ${ord.attachedImage
-                                ? `<button onclick="openImagePreview('${ord.id}', 'doc')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg font-semibold"><i class="fa-solid fa-image mr-1"></i>डॉक्यूमेंट देखें</button>`
-                                : ''
-                            }
-                        </div>
-
-                        <button onclick="openChatModal('${ord.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-comments"></i>
-                            <span>चैट करें (${(ord.messages || []).length})</span>
-                        </button>
-                    </div>
+      container.innerHTML = orders
+        .map((o) => {
+          const safeId = escapeHtml(o.id);
+          return `
+            <div class="order-card">
+              <div class="order-header">
+                <div>
+                  <strong>${escapeHtml(o.service)}</strong> (${safeId})
+                  <div style="font-size:0.78rem;color:var(--muted);">ग्राहक: ${escapeHtml(o.customerMobile)} | आवेदक: ${escapeHtml(o.applicantName)}</div>
                 </div>
-            `).join('');
+                <span class="badge badge-${escapeHtml(o.status)}">${escapeHtml(o.status)}</span>
+              </div>
+              ${o.note ? `<div style="font-size:0.84rem;margin-bottom:6px;">विवरण: ${escapeHtml(o.note)}</div>` : ""}
+              <div class="admin-grid-edit">
+                <input type="number" id="fee-${safeId}" placeholder="शुल्क (₹)" value="${o.fee ?? ""}" min="0" />
+                <select id="status-${safeId}">
+                  <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="In Progress" ${o.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                  <option value="Completed" ${o.status === "Completed" ? "selected" : ""}>Completed</option>
+                  <option value="Rejected" ${o.status === "Rejected" ? "selected" : ""}>Rejected</option>
+                </select>
+                <input type="text" id="reason-${safeId}" placeholder="अस्वीकार का कारण (यदि Rejected)" value="${escapeHtml(o.rejectReason || "")}" />
+                <button class="btn btn-primary btn-sm" onclick="saveAdminOrder('${safeId}')">अपडेट करें</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function saveAdminOrder(orderId) {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session || session.mobile !== ADMIN_MOBILE || session.role !== "admin") {
+        showToast("केवल एडमिन ही अपडेट कर सकता है");
+        return;
+      }
+
+      const feeVal = document.getElementById("fee-" + orderId).value.trim();
+      const statusVal = document.getElementById("status-" + orderId).value;
+      const reasonVal = document.getElementById("reason-" + orderId).value.trim();
+
+      const orders = loadData(STORAGE_KEYS.ORDERS, []);
+      const idx = orders.findIndex((o) => o.id === orderId);
+      if (idx === -1) return;
+
+      orders[idx].fee = feeVal === "" ? null : Number(feeVal);
+      orders[idx].status = statusVal;
+      orders[idx].rejectReason = statusVal === "Rejected" ? reasonVal || "आवेदन अस्वीकृत किया गया" : "";
+
+      saveData(STORAGE_KEYS.ORDERS, orders);
+      showToast("ऑर्डर अपडेट हो गया");
+      renderOrders();
+      renderAdminOrders();
+    }
+
+    function updateAdminPin() {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session || session.mobile !== ADMIN_MOBILE || session.role !== "admin") {
+        showToast("केवल एडमिन ही पासवर्ड बदल सकता है");
+        return;
+      }
+      const pin = document.getElementById("newAdminPin").value.trim();
+      if (pin.length < 4) {
+        showToast("कम से कम 4 अंकों का पासवर्ड डालें");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.PIN, pin);
+      showToast("नया एडमिन पासवर्ड सेव हो गया");
+    }
+
+    async function sendChatMessage() {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session) return;
+
+      const textInput = document.getElementById("chatText");
+      const fileInput = document.getElementById("chatFile");
+      const text = textInput.value.trim();
+
+      let attachment = null;
+      if (fileInput.files && fileInput.files[0]) {
+        const list = await readFilesAsData([fileInput.files[0]]);
+        attachment = list[0];
+      }
+
+      if (!text && !attachment) {
+        showToast("कृपया मैसेज या फाइल चुनें");
+        return;
+      }
+
+      const chats = loadData(STORAGE_KEYS.CHATS, []);
+      const isAdmin = session.mobile === ADMIN_MOBILE && session.role === "admin";
+      const msgObj = {
+        id: "MSG-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        senderMobile: session.mobile,
+        senderRole: isAdmin ? "Admin" : "Customer",
+        text,
+        attachment,
+        time: new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })
+      };
+
+      chats.push(msgObj);
+      saveData(STORAGE_KEYS.CHATS, chats);
+
+      textInput.value = "";
+      fileInput.value = "";
+
+      renderChat();
+      notifyIncomingMessage(msgObj);
+    }
+
+    function deleteMessage(msgId) {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session) return;
+      const isAdmin = session.mobile === ADMIN_MOBILE && session.role === "admin";
+      const chats = loadData(STORAGE_KEYS.CHATS, []);
+      const target = chats.find((m) => m.id === msgId);
+      if (!target) return;
+
+      if (!isAdmin && target.senderMobile !== session.mobile) {
+        showToast("आप केवल अपना मैसेज हटा सकते हैं");
+        return;
+      }
+
+      const filtered = chats.filter((m) => m.id !== msgId);
+      saveData(STORAGE_KEYS.CHATS, filtered);
+      renderChat();
+      showToast("मैसेज डिलीट हो गया");
+    }
+
+    function clearAllMessages() {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session || session.mobile !== ADMIN_MOBILE || session.role !== "admin") return;
+      saveData(STORAGE_KEYS.CHATS, []);
+      renderChat();
+      showToast("सभी मैसेज हटा दिए गए");
+    }
+
+    function notifyIncomingMessage(msgObj) {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session) return;
+      if (msgObj.senderMobile !== session.mobile) {
+        if (activeTab !== "chat") {
+          unreadChatCount += 1;
+          updateChatBadge();
         }
+        showToast("नया मैसेज: " + (msgObj.text || "फाइल भेजी गई"));
+      }
+    }
 
-        // Admin Set Custom Fee per Order (Guarded)
-        window.adminSetOrderFee = (orderId) => {
-            if (!canAccessAdmin()) return;
-            const inputEl = document.getElementById(`admin-fee-input-${orderId}`);
-            const feeVal = Number(inputEl?.value);
-            if (!feeVal || feeVal <= 0) {
-                showToast('कृपया ₹1 या उससे अधिक सही शुल्क दर्ज करें।', 'error');
-                return;
-            }
-            const ord = state.orders.find(o => o.id === orderId);
-            if (!ord) return;
+    function updateChatBadge() {
+      const badge = document.getElementById("chatBadge");
+      if (!badge) return;
+      if (unreadChatCount > 0) {
+        badge.style.display = "flex";
+        badge.textContent = String(unreadChatCount);
+      } else {
+        badge.style.display = "none";
+      }
+    }
 
-            const timeStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-            ord.price = feeVal;
-            ord.messages = [...(ord.messages || []), {
-                sender: 'admin',
-                text: `💰 आपके काम "${ord.serviceTitle}" का शुल्क ₹${feeVal} तय किया गया है। कृपया UPI ID (${state.settings.upiId}) या QR कोड से ₹${feeVal} पेमेंट करके UTR नंबर भेजें।`,
-                time: timeStr
-            }];
+    function renderChat() {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      const box = document.getElementById("chatBox");
+      if (!session || !box) return;
 
-            persistAndSync();
-            showToast(`ऑर्डर ${orderId} का शुल्क ₹${feeVal} सेट कर दिया गया!`, 'success');
-        };
+      const isAdmin = session.mobile === ADMIN_MOBILE && session.role === "admin";
+      const chats = loadData(STORAGE_KEYS.CHATS, []);
 
-        // Customer Order Pay Modal
-        window.openOrderPayModal = (orderId) => {
-            const ord = state.orders.find(o => o.id === orderId);
-            if (!ord || Number(ord.price) <= 0) return;
-            state.payingOrderId = orderId;
-            state.tempOrderPaySS = null;
+      if (chats.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;text-align:center;">अभी कोई मैसेज नहीं है। यहाँ बातचीत शुरू करें।</p>`;
+        return;
+      }
 
-            const amt = Number(ord.price);
-            document.getElementById('pay-modal-order-id').textContent = `${ord.id} • ${ord.customerName}`;
-            document.getElementById('pay-modal-service-name').textContent = ord.serviceTitle;
-            document.getElementById('pay-modal-amount').textContent = amt;
-            document.getElementById('pay-modal-upi').textContent = state.settings.upiId;
-            document.getElementById('pay-modal-utr').value = ord.utrNumber || '';
-            document.getElementById('pay-modal-ss').value = '';
-
-            const upiUri = `upi://pay?pa=${encodeURIComponent(state.settings.upiId)}&pn=${encodeURIComponent(state.settings.shopName)}&am=${amt}&cu=INR`;
-            document.getElementById('pay-modal-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
-            document.getElementById('pay-modal-deeplink').href = upiUri;
-
-            document.getElementById('order-pay-modal').classList.remove('hidden');
-        };
-
-        window.closeOrderPayModal = () => {
-            document.getElementById('order-pay-modal').classList.add('hidden');
-            state.payingOrderId = null;
-        };
-
-        window.processOrderPayScreenshot = async (input) => {
-            if (!input.files || !input.files[0]) return;
-            state.tempOrderPaySS = await compressFileToData(input.files[0]);
-            showToast('पेमेंट स्क्रीनशॉट जुड़ गया।', 'success');
-        };
-
-        window.submitOrderPaymentProof = (e) => {
-            e.preventDefault();
-            const ord = state.orders.find(o => o.id === state.payingOrderId);
-            if (!ord) return;
-            const utr = document.getElementById('pay-modal-utr').value.trim();
-            const timeStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-
-            ord.utrNumber = utr;
-            if (state.tempOrderPaySS && state.tempOrderPaySS.isImage) {
-                ord.paymentImage = state.tempOrderPaySS.dataUrl;
-            }
-            ord.messages = [...(ord.messages || []), {
-                sender: 'customer',
-                text: `✅ मैंने ₹${ord.price} का UPI पेमेंट कर दिया है।\nUTR नंबर: ${utr}`,
-                file: state.tempOrderPaySS ? state.tempOrderPaySS.name : null,
-                image: state.tempOrderPaySS && state.tempOrderPaySS.isImage ? state.tempOrderPaySS.dataUrl : null,
-                time: timeStr
-            }];
-
-            closeOrderPayModal();
-            persistAndSync();
-            showToast('पेमेंट विवरण भेज दिया गया!', 'success');
-        };
-
-        // Admin Status Controls (Guarded)
-        window.updateOrderStatus = (orderId, newStatus) => {
-            if (!canAccessAdmin()) return;
-            if (newStatus === 'Rejected') {
-                state.rejectingOrderId = orderId;
-                document.getElementById('reject-reason-input').value = '';
-                document.getElementById('reject-modal').classList.remove('hidden');
-                return;
-            }
-
-            const ord = state.orders.find(o => o.id === orderId);
-            if (!ord) return;
-            const timeStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-            ord.status = newStatus;
-            ord.rejectReason = '';
-            ord.messages = [...(ord.messages || []), {
-                sender: 'admin',
-                text: `📌 आपके ऑर्डर (${ord.id}) का स्टेटस "${newStatus}" कर दिया गया है।`,
-                time: timeStr
-            }];
-
-            persistAndSync();
-            showToast(`ऑर्डर ${orderId} का स्टेटस "${newStatus}" हुआ।`, 'success');
-        };
-
-        window.closeRejectModal = () => {
-            document.getElementById('reject-modal').classList.add('hidden');
-            state.rejectingOrderId = null;
-        };
-
-        window.confirmRejectOrder = (e) => {
-            e.preventDefault();
-            if (!canAccessAdmin()) return;
-            const reason = document.getElementById('reject-reason-input').value.trim();
-            const ord = state.orders.find(o => o.id === state.rejectingOrderId);
-            if (!ord) return;
-
-            const timeStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-            ord.status = 'Rejected';
-            ord.rejectReason = reason;
-            ord.messages = [...(ord.messages || []), {
-                sender: 'admin',
-                text: `❌ आपका ऑर्डर (${ord.id}) Reject कर दिया गया है।\nकारण: ${reason}`,
-                time: timeStr
-            }];
-
-            closeRejectModal();
-            persistAndSync();
-            showToast(`ऑर्डर ${ord.id} Reject कर दिया गया।`, 'info');
-        };
-
-        // Render Admin Orders & KPIs
-        function renderAdminOrders() {
-            if (!canAccessAdmin()) return;
-
-            const total = state.orders.length;
-            const pending = state.orders.filter(o => o.status === 'Pending').length;
-            const completed = state.orders.filter(o => o.status === 'Completed').length;
-            const rejected = state.orders.filter(o => o.status === 'Rejected').length;
-
-            document.getElementById('kpi-total').textContent = total;
-            document.getElementById('kpi-pending').textContent = pending;
-            document.getElementById('kpi-completed').textContent = completed;
-            document.getElementById('kpi-rejected').textContent = rejected;
-
-            const badge = document.getElementById('admin-pending-badge');
-            if (badge) badge.textContent = pending;
-
-            ['ALL', 'Pending', 'In Progress', 'Completed', 'Rejected'].forEach(f => {
-                const btn = document.getElementById(`filter-btn-${f}`);
-                if (!btn) return;
-                btn.className = state.adminFilter === f
-                    ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition'
-                    : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
-            });
-
-            const list = state.adminFilter === 'ALL'
-                ? state.orders
-                : state.orders.filter(o => o.status === state.adminFilter);
-
-            const container = document.getElementById('admin-orders-list');
-            if (list.length === 0) {
-                container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">इस फ़िल्टर में कोई ऑर्डर नहीं है।</div>`;
-                return;
-            }
-
-            container.innerHTML = list.map(ord => `
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3.5">
-                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-xs font-mono font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">${ord.id}</span>
-                                <span class="font-extrabold text-slate-900 text-sm sm:text-base">${ord.customerName}</span>
-                                <a href="tel:${ord.phone}" class="text-xs font-semibold text-indigo-600 hover:underline"><i class="fa-solid fa-phone mr-1"></i>${ord.phone}</a>
-                                <span class="text-xs text-slate-400">• ${ord.createdAt}</span>
-                            </div>
-                            <p class="text-sm font-bold text-slate-800 mt-1.5">
-                                ${ord.serviceTitle}
-                                ${Number(ord.price) > 0
-                                    ? `<span class="ml-2 text-emerald-700 font-extrabold">(तय शुल्क: ₹${ord.price})</span>`
-                                    : `<span class="ml-2 text-amber-700 font-bold">(शुल्क तय करना बाकी)</span>`
-                                }
-                            </p>
-                        </div>
-                        ${getStatusBadge(ord.status)}
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70">${ord.description}</p>
-
-                    <!-- Admin Custom Fee Box -->
-                    <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-3 flex flex-wrap items-center gap-2.5">
-                        <span class="text-xs font-extrabold text-amber-950 flex items-center gap-1">
-                            <i class="fa-solid fa-indian-rupee-sign"></i>
-                            <span>शुल्क तय करें:</span>
-                        </span>
-                        <input type="number" id="admin-fee-input-${ord.id}" min="1" value="${Number(ord.price) > 0 ? ord.price : ''}" placeholder="₹ राशि" class="w-36 px-3 py-1.5 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
-                        <button type="button" onclick="adminSetOrderFee('${ord.id}')" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold rounded-lg shadow-sm transition">
-                            <i class="fa-solid fa-check mr-1"></i>शुल्क सेट करें
-                        </button>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2 text-xs">
-                        ${ord.utrNumber ? `<span class="bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-200 font-mono font-bold">UTR: ${ord.utrNumber}</span>` : ''}
-                        ${ord.attachedImage ? `<button onclick="openImagePreview('${ord.id}', 'doc')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-lg font-semibold"><i class="fa-solid fa-image mr-1"></i>ग्राहक डॉक्यूमेंट</button>` : ''}
-                        ${ord.paymentImage ? `<button onclick="openImagePreview('${ord.id}', 'pay')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-lg font-semibold"><i class="fa-solid fa-receipt mr-1"></i>पेमेंट स्क्रीनशॉट</button>` : ''}
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button onclick="updateOrderStatus('${ord.id}', 'Pending')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition">Pending</button>
-                            <button onclick="updateOrderStatus('${ord.id}', 'In Progress')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-100 hover:bg-blue-200 text-blue-900 transition">In Progress</button>
-                            <button onclick="updateOrderStatus('${ord.id}', 'Completed')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">Completed</button>
-                            <button onclick="updateOrderStatus('${ord.id}', 'Rejected')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">Reject</button>
-                        </div>
-
-                        <button onclick="openChatModal('${ord.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-comments"></i>
-                            <span>चैट खोलें (${(ord.messages || []).length})</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Save Portal Settings (Guarded)
-        window.saveShopSettings = (e) => {
-            e.preventDefault();
-            if (!canAccessAdmin()) return;
-            state.settings.shopName = document.getElementById('cfg-shop-name').value.trim() || 'ONLINE FAST PORTAL';
-            state.settings.tagline = document.getElementById('cfg-shop-tagline').value.trim();
-            state.settings.phone = document.getElementById('cfg-shop-phone').value.trim() || '6202308863';
-            state.settings.upiId = document.getElementById('cfg-upi-id').value.trim() || '9263337542@ybl';
-            state.settings.adminPin = document.getElementById('cfg-admin-pin').value.trim() || '1234';
-
-            persistAndSync();
-            showToast('सेटिंग्स सेव हो गईं!', 'success');
-        };
-
-        // Live Chat Modal Logic
-        window.openChatModal = (orderId) => {
-            state.activeChatOrderId = orderId;
-            document.getElementById('chat-modal').classList.remove('hidden');
-            renderChatMessages();
-            setTimeout(() => document.getElementById('chat-message-input').focus(), 50);
-        };
-
-        window.closeChatModal = () => {
-            document.getElementById('chat-modal').classList.add('hidden');
-            state.activeChatOrderId = null;
-        };
-
-        function renderChatMessages() {
-            const ord = state.orders.find(o => o.id === state.activeChatOrderId);
-            if (!ord) return;
-
-            const activeSenderRole = (state.role === 'admin' && canAccessAdmin()) ? 'admin' : 'customer';
-
-            document.getElementById('chat-order-id').textContent = ord.id;
-            document.getElementById('chat-customer-meta').textContent = `${ord.customerName} (${ord.phone})`;
-            document.getElementById('chat-service-title').textContent = ord.serviceTitle;
-
-            document.getElementById('chat-order-banner').innerHTML = `
-                <span class="font-semibold text-indigo-900">
-                    ${Number(ord.price) > 0 ? `तय शुल्क: ₹${ord.price}` : 'शुल्क: एडमिन द्वारा तय'} | UPI: <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">${state.settings.upiId}</code>
-                </span>
-                ${activeSenderRole === 'customer' && Number(ord.price) > 0 && !ord.utrNumber
-                    ? `<button onclick="closeChatModal(); openOrderPayModal('${ord.id}')" class="px-2.5 py-1 bg-emerald-600 text-white font-bold rounded-lg text-[11px]">₹${ord.price} पेमेंट करें</button>`
-                    : `<span class="text-indigo-700 font-medium">${activeSenderRole === 'admin' ? 'Admin चैट' : 'Customer चैट'}</span>`
-                }
-            `;
-
-            const box = document.getElementById('chat-messages-box');
-            const msgs = ord.messages || [];
-            box.innerHTML = msgs.map(m => {
-                const isMine = m.sender === activeSenderRole;
-                return `
-                    <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
-                        <span class="text-[10px] text-slate-400 mb-0.5 px-1">${m.sender === 'admin' ? 'Admin (ONLINE FAST PORTAL)' : ord.customerName} • ${m.time}</span>
-                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm whitespace-pre-line shadow-sm ${isMine ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm'}">
-                            ${m.text ? `<div>${m.text}</div>` : ''}
-                            ${m.image ? `<img src="${m.image}" alt="Attachment" class="mt-2 max-h-44 rounded-xl border border-black/10">` : ''}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            box.scrollTop = box.scrollHeight;
-        }
-
-        window.sendChatMessage = (e) => {
-            e.preventDefault();
-            const input = document.getElementById('chat-message-input');
-            const text = input.value.trim();
-            if (!text || !state.activeChatOrderId) return;
-
-            const ord = state.orders.find(o => o.id === state.activeChatOrderId);
-            if (!ord) return;
-
-            const senderRole = (state.role === 'admin' && canAccessAdmin()) ? 'admin' : 'customer';
-            const timeStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-            ord.messages = [...(ord.messages || []), {
-                sender: senderRole,
-                text,
-                time: timeStr
-            }];
-            input.value = '';
-            persistAndSync();
-        };
-
-        window.sendChatImage = async (input) => {
-            if (!input.files || !input.files[0] || !state.activeChatOrderId) return;
-            const imgData = await compressFileToData(input.files[0]);
-            if (!imgData.isImage) return;
-
-            const ord = state.orders.find(o => o.id === state.activeChatOrderId);
-            if (!ord) return;
-
-            const senderRole = (state.role === 'admin' && canAccessAdmin()) ? 'admin' : 'customer';
-            const timeStr = new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' });
-            ord.messages = [...(ord.messages || []), {
-                sender: senderRole,
-                text: 'फ़ाइल / फोटो भेजी गई:',
-                image: imgData.dataUrl,
-                time: timeStr
-            }];
-            input.value = '';
-            persistAndSync();
-        };
-
-        // Image Preview Modal
-        window.openImagePreview = (orderId, type) => {
-            const ord = state.orders.find(o => o.id === orderId);
-            if (!ord) return;
-            const imgSrc = type === 'pay' ? ord.paymentImage : ord.attachedImage;
-            if (!imgSrc) return;
-            document.getElementById('preview-modal-title').textContent = type === 'pay' ? `पेमेंट स्क्रीनशॉट (${ord.id})` : `डॉक्यूमेंट (${ord.id})`;
-            document.getElementById('preview-modal-img').src = imgSrc;
-            document.getElementById('image-preview-modal').classList.remove('hidden');
-        };
-
-        window.closeImagePreview = () => {
-            document.getElementById('image-preview-modal').classList.add('hidden');
-        };
-
-        // Render Role Switcher dynamically (Admin button ONLY for 9031513426)
-        function renderRoleSwitcher() {
-            const switcher = document.getElementById('role-switcher-container');
-            const isAdminMode = state.role === 'admin' && canAccessAdmin();
-            const pendingCount = state.orders.filter(o => o.status === 'Pending').length;
-
-            if (!canAccessAdmin()) {
-                state.role = 'customer';
-                switcher.innerHTML = `
-                    <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-950 shadow flex items-center gap-2">
-                        <i class="fa-solid fa-user"></i>
-                        <span>ग्राहक पैनल</span>
-                    </span>
-                `;
-                return;
-            }
-
-            switcher.innerHTML = `
-                <button onclick="switchRole('customer')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition ${!isAdminMode ? 'bg-white text-indigo-950 shadow' : 'text-indigo-100 hover:bg-white/10'}">
-                    <i class="fa-solid fa-user"></i>
-                    <span>ग्राहक पैनल</span>
-                </button>
-                <button onclick="switchRole('admin')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition ${isAdminMode ? 'bg-amber-400 text-slate-950 shadow' : 'text-indigo-100 hover:bg-white/10'}">
-                    <i class="fa-solid fa-user-shield"></i>
-                    <span>एडमिन पैनल</span>
-                    <span id="admin-pending-badge" class="bg-rose-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">${pendingCount}</span>
-                </button>
-            `;
-        }
-
-        // Master Render
-        function renderAll() {
-            const isLoggedIn = /^[0-9]{10}$/.test(state.loggedInMobile);
-            document.getElementById('login-screen').classList.toggle('hidden', isLoggedIn);
-            document.getElementById('app-shell').classList.toggle('hidden', !isLoggedIn);
-            if (!isLoggedIn) return;
-
-            document.getElementById('logged-in-phone-display').textContent = state.loggedInMobile;
-            document.getElementById('display-shop-name').textContent = state.settings.shopName;
-            document.getElementById('admin-header-shop-name').textContent = state.settings.shopName;
-            document.getElementById('display-shop-tagline').textContent = state.settings.tagline;
-            document.getElementById('display-shop-phone').textContent = state.settings.phone;
-            document.getElementById('banner-shop-phone').textContent = state.settings.phone;
-            document.getElementById('header-phone-link').href = `tel:${state.settings.phone}`;
-            document.getElementById('banner-call-btn').href = `tel:${state.settings.phone}`;
-            document.getElementById('header-wa-link').href = `https://wa.me/91${state.settings.phone}`;
-            document.getElementById('banner-wa-btn').href = `https://wa.me/91${state.settings.phone}`;
-
-            renderRoleSwitcher();
-
-            const showAdmin = state.role === 'admin' && canAccessAdmin();
-            document.getElementById('customer-view').classList.toggle('hidden', showAdmin);
-            document.getElementById('admin-view').classList.toggle('hidden', !showAdmin);
-
-            if (!showAdmin) {
-                const isCustServices = state.customerTab === 'services';
-                document.getElementById('customer-services-section').classList.toggle('hidden', !isCustServices);
-                document.getElementById('customer-orders-section').classList.toggle('hidden', isCustServices);
-                document.getElementById('cust-tab-services').className = isCustServices
-                    ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-2 transition'
-                    : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 transition';
-                document.getElementById('cust-tab-orders').className = !isCustServices
-                    ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-2 transition'
-                    : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 transition';
-
-                renderServices();
-                renderCustomerOrders();
+      box.innerHTML = chats
+        .map((m) => {
+          const isMine = m.senderMobile === session.mobile;
+          const canDelete = isAdmin || isMine;
+          let mediaHtml = "";
+          if (m.attachment && m.attachment.dataUrl) {
+            if ((m.attachment.type || "").startsWith("image/")) {
+              mediaHtml = `<img class="msg-img" src="${m.attachment.dataUrl}" alt="${escapeHtml(m.attachment.name)}" />`;
             } else {
-                if (document.activeElement?.tagName !== 'INPUT') {
-                    document.getElementById('cfg-shop-name').value = state.settings.shopName;
-                    document.getElementById('cfg-shop-tagline').value = state.settings.tagline;
-                    document.getElementById('cfg-shop-phone').value = state.settings.phone;
-                    document.getElementById('cfg-upi-id').value = state.settings.upiId;
-                    document.getElementById('cfg-admin-pin').value = state.settings.adminPin;
+              mediaHtml = `<div style="margin-top:6px;"><a href="${m.attachment.dataUrl}" download="${escapeHtml(m.attachment.name)}" style="font-size:0.82rem;color:var(--primary);font-weight:700;">फ़ाइल डाउनलोड करें: ${escapeHtml(m.attachment.name)}</a></div>`;
+            }
+          }
+
+          return `
+            <div class="msg ${isMine ? "mine" : ""}">
+              <div class="msg-meta">
+                <span><strong>${m.senderRole === "Admin" ? "एडमिन" : escapeHtml(m.senderMobile)}</strong> • ${escapeHtml(m.time)}</span>
+                ${
+                  canDelete
+                    ? `<button class="btn btn-danger btn-sm" style="padding:2px 7px;font-size:0.7rem;" onclick="deleteMessage('${escapeHtml(m.id)}')">डिलीट</button>`
+                    : ""
                 }
+              </div>
+              ${m.text ? `<div class="msg-text">${escapeHtml(m.text)}</div>` : ""}
+              ${mediaHtml}
+            </div>
+          `;
+        })
+        .join("");
 
-                document.getElementById('admin-orders-section').classList.toggle('hidden', state.adminTab !== 'orders');
-                document.getElementById('admin-settings-section').classList.toggle('hidden', state.adminTab !== 'settings');
-                document.getElementById('admin-tab-btn-orders').className = state.adminTab === 'orders'
-                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
-                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
-                document.getElementById('admin-tab-btn-settings').className = state.adminTab === 'settings'
-                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
-                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+      box.scrollTop = box.scrollHeight;
+    }
 
-                renderAdminOrders();
-            }
+    // Real-time cross-tab synchronization
+    window.addEventListener("storage", (e) => {
+      const session = loadData(STORAGE_KEYS.SESSION, null);
+      if (!session) return;
 
-            if (state.activeChatOrderId && !document.getElementById('chat-modal').classList.contains('hidden')) {
-                renderChatMessages();
-            }
+      if (e.key === STORAGE_KEYS.CHATS) {
+        const prevChats = e.oldValue ? JSON.parse(e.oldValue) : [];
+        const nextChats = e.newValue ? JSON.parse(e.newValue) : [];
+        if (nextChats.length > prevChats.length) {
+          const latest = nextChats[nextChats.length - 1];
+          notifyIncomingMessage(latest);
         }
+        renderChat();
+      } else if (e.key === STORAGE_KEYS.ORDERS) {
+        renderOrders();
+        renderAdminOrders();
+      }
+    });
 
-        // Initialize App & Cross-Tab Sync
-        window.addEventListener('DOMContentLoaded', () => {
-            loadFromStorage();
-            if ('BroadcastChannel' in window) {
-                state.channel = new BroadcastChannel('online_fast_portal_clean_channel');
-                state.channel.onmessage = () => {
-                    loadFromStorage();
-                    renderAll();
-                };
-            }
-            window.addEventListener('storage', (e) => {
-                if (Object.values(STORAGE_KEYS).includes(e.key)) {
-                    loadFromStorage();
-                    renderAll();
-                }
-            });
-            renderAll();
-        });
-    </script>
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Restore session if already logged in
+    (function init() {
+      const savedSession = loadData(STORAGE_KEYS.SESSION, null);
+      if (savedSession && savedSession.mobile) {
+        if (savedSession.mobile === ADMIN_MOBILE && savedSession.role !== "admin") {
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+          return;
+        }
+        enterPortal(savedSession);
+      }
+    })();
+  </script>
 </body>
 </html>
